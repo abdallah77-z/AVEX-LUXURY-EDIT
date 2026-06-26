@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Product Details | AVEX LUXURY  </title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Marcellus&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Montserrat', sans-serif; letter-spacing: 1px; }
+        body { background-color: #F5F2EB; color: #1A110E; padding-top: 140px; }
+        a { text-decoration: none; color: inherit; }
+
+        /* --- NAVBAR --- */
+        .navbar { position: fixed; top: 0; left: 0; width: 100%; display: flex; justify-content: space-between; align-items: center; padding: 25px 8%; background: rgba(245, 242, 235, 0.95); backdrop-filter: blur(10px); z-index: 1000; border-bottom: 1px solid rgba(92, 64, 51, 0.1); }
+        .nav-logo { font-family: 'Marcellus', serif; font-size: 28px; letter-spacing: 4px; }
+        .nav-links { display: flex; gap: 40px; }
+        .nav-links a { font-size: 13px; text-transform: uppercase; font-weight: 500; position: relative; padding: 5px 0; }
+        .nav-links a::after { content: ''; position: absolute; bottom: 0; left: 0; width: 0; height: 1px; background-color: #5C4033; transition: width 0.3s; }
+        .nav-links a:hover::after { width: 100%; }
+        .creative-cart { background: #1A110E; color: #F5F2EB; padding: 12px 22px; border-radius: 40px; font-size: 12px; font-weight: 500; text-transform: uppercase; display: flex; align-items: center; gap: 10px; }
+        .cart-count { background: #5C4033; color: #FFFFFF; width: 20px; height: 20px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 10px; }
+        .menu-toggle { display: none; font-size: 22px; cursor: pointer; color: #1A110E; }
+
+        /* --- MOBILE SIDEBAR --- */
+        .mobile-sidebar { position: fixed; top: 0; left: -100%; width: 80%; max-width: 320px; height: 100vh; background: #1A110E; z-index: 2000; padding: 80px 40px; display: flex; flex-direction: column; gap: 30px; transition: left 0.4s cubic-bezier(0.77,0.2,0.05,1); box-shadow: 10px 0 30px rgba(0,0,0,0.2); }
+        .mobile-sidebar.open { left: 0; }
+        .sidebar-close { position: absolute; top: 30px; right: 30px; color: #F5F2EB; font-size: 24px; cursor: pointer; }
+        .sidebar-links { display: flex; flex-direction: column; gap: 35px; margin-top: 40px; }
+        .sidebar-links a { color: #F5F2EB; font-family: 'Marcellus', serif; font-size: 20px; text-transform: uppercase; }
+        .sidebar-overlay { position: fixed; inset: 0; background: rgba(26, 17, 14, 0.4); backdrop-filter: blur(4px); z-index: 1999; display: none; }
+        .sidebar-overlay.show { display: block; }
+
+        /* --- DETAILS LAYOUT --- */
+        .details-container { padding: 40px 8% 100px 8%; display: flex; gap: 80px; }
+        .image-gallery { flex: 1.2; max-height: 650px; background: #FFFFFF; overflow: hidden; border: 1px solid rgba(92, 64, 51, 0.05); }
+        .image-gallery img { width: 100%; height: 100%; object-fit: cover; }
+        
+        .info-panel { flex: 1; display: flex; flex-direction: column; justify-content: center; }
+        .brand-label { font-size: 12px; text-transform: uppercase; color: #5C4033; font-weight: 600; margin-bottom: 10px; }
+        .p-name { font-family: 'Marcellus', serif; font-size: 36px; font-weight: 400; margin-bottom: 15px; text-transform: uppercase; }
+        .p-price { font-size: 22px; font-weight: 500; color: #5C4033; margin-bottom: 30px; }
+        
+        .option-title { font-size: 12px; text-transform: uppercase; font-weight: 600; margin-bottom: 15px; color: #1A110E; }
+        
+        /* Color selection */
+        .color-group { display: flex; gap: 15px; margin-bottom: 35px; }
+        .color-dot { width: 35px; height: 35px; border-radius: 50%; border: 2px solid #FFFFFF; outline: 1px solid rgba(0,0,0,0.1); cursor: pointer; transition: all 0.3s; }
+        .color-dot.active { outline: 2px solid #5C4033; transform: scale(1.1); }
+
+        /* Sizes */
+        .size-group { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 15px; }
+        .size-btn { background: #FFFFFF; border: 1px solid rgba(26,17,14,0.15); padding: 12px 25px; font-size: 13px; font-weight: 500; cursor: pointer; transition: all 0.3s; min-width: 60px; text-align: center; }
+        .size-btn.active { background: #1A110E; color: #FFFFFF; border-color: #1A110E; }
+        
+        /* Dynamic Size Info Guide */
+        .size-info-guide { background: rgba(92, 64, 51, 0.05); border-left: 2px solid #5C4033; padding: 12px 15px; margin-bottom: 40px; font-size: 12px; color: #5C4033; font-weight: 500; line-height: 1.6; }
+        .size-info-guide span { font-weight: 600; color: #1A110E; }
+
+        .add-to-bag-btn { width: 100%; background: #1A110E; color: #FFFFFF; border: none; padding: 18px; font-size: 13px; text-transform: uppercase; font-weight: 600; cursor: pointer; transition: background 0.3s; margin-bottom: 20px; }
+        .add-to-bag-btn:hover { background: #5C4033; }
+        .success-toast { display: none; color: #5C4033; font-size: 13px; font-weight: 500; text-align: center; margin-top: 10px; }
+
+        /* FOOTER LUXURY BASE STYLE */
+        .footer { background: #1A110E; color: #F5F2EB; padding: 80px 8% 40px 8%; border-top: 1px solid rgba(245, 242, 235, 0.05); margin-top: 60px; width: 100%; }
+        .footer-grid { display: grid; grid-template-columns: 2fr repeat(3, 1fr); gap: 60px; margin-bottom: 60px; }
+        .footer-brand .footer-logo { font-family: 'Marcellus', serif; font-size: 32px; letter-spacing: 5px; margin-bottom: 20px; display: inline-block; }
+        .footer-brand p { font-size: 14px; line-height: 1.8; color: rgba(245, 242, 235, 0.6); max-width: 320px; }
+        .footer-heading { font-size: 13px; text-transform: uppercase; font-weight: 600; margin-bottom: 25px; color: #FFFFFF; }
+        .footer-links li { margin-bottom: 15px; list-style: none; }
+        .footer-links a { font-size: 13px; color: rgba(245, 242, 235, 0.6); transition: color 0.3s; }
+        .footer-links a:hover { color: #FFFFFF; }
+        .footer-bottom { border-top: 1px solid rgba(245, 242, 235, 0.08); padding-top: 30px; display: flex; justify-content: space-between; align-items: center; font-size: 12px; color: rgba(245, 242, 235, 0.4); }
+
+        /* --- MOBILE RESPONSIVENESS OVERRIDE --- */
+        @media (max-width: 768px) {
+            .navbar { padding: 20px 5% !important; }
+            .nav-links { display: none !important; }
+            .menu-toggle { display: block !important; }
+            .bag-text { display: none; }
+            .creative-cart { padding: 10px 15px !important; }
+            
+            .details-container { flex-direction: column !important; gap: 40px !important; padding: 20px 5% !important; }
+            .image-gallery { max-height: 400px !important; width: 100% !important; }
+            .info-panel { width: 100% !important; }
+            .p-name { font-size: 28px !important; }
+            
+            /* --- إصلاح هيكلية الفوتر بالكامل على الموبايل --- */
+            .footer { padding: 60px 5% 30px 5% !important; }
+            .footer-grid { 
+                grid-template-columns: 1fr !important; 
+                gap: 40px !important; 
+                margin-bottom: 40px !important;
+                text-align: center;
+            }
+            .footer-brand p { margin: 0 auto; }
+            .footer-bottom { 
+                flex-direction: column !important; 
+                gap: 25px !important; 
+                text-align: center !important; 
+                padding-top: 25px !important;
+            }
+        }
+
+        /* --- UNIVERSAL FOOTER ICONS FIX --- */
+        .social-icons { display: flex; gap: 20px; align-items: center; }
+        .social-icons a { display: inline-flex; align-items: center; justify-content: center; text-decoration: none; }
+        .social-icons a i { font-size: 20px !important; color: rgba(245, 242, 235, 0.6) !important; transition: all 0.3s ease-in-out; }
+        .social-icons a:hover i { color: #D2B48C !important; transform: translateY(-3px); }
+    </style>
+</head>
+<body>
+
+    <nav class="navbar">
+        <div class="menu-toggle" id="mobile-menu-btn"><i class="fa-solid fa-bars"></i></div>
+        <a href="index.html" class="nav-logo">AVEX LUXURY </a>
+        <div class="nav-links">
+            <a href="index.html">Home</a>
+            <a href="new-arrivals.html">New Arrivals</a>
+            <a href="contact.html">Contact Us</a>
+        </div>
+        <div>
+            <a href="cart.html" class="creative-cart">
+                <i class="fa-solid fa-bag-shopping"></i><span class="bag-text">Bag</span>
+                <span class="cart-count" id="global-cart-count">0</span>
+            </a>
+        </div>
+    </nav>
+
+    <div class="mobile-sidebar" id="sidebar-menu">
+        <div class="sidebar-close" id="sidebar-close-btn"><i class="fa-solid fa-xmark"></i></div>
+        <div class="sidebar-links">
+            <a href="index.html">Home</a>
+            <a href="new-arrivals.html">New Arrivals</a>
+            <a href="contact.html">Contact Us</a>
+        </div>
+    </div>
+    <div class="sidebar-overlay" id="menu-bg-overlay"></div>
+
+    <div class="details-container">
+        <div class="image-gallery">
+            <img id="product-img" src="" alt="Piece View">
+        </div>
+        <div class="info-panel">
+            <span class="brand-label">AVEX LUXURY </span>
+            <h1 class="p-name" id="product-name">Luxury Piece</h1>
+            <div class="p-price" id="product-price">EGP 0.00</div>
+            
+            <div id="color-selection-area">
+                <div class="option-title">Select Aesthetic Tone</div>
+                <div class="color-group">
+                    <div class="color-dot active" style="background-color: #5C4033;" data-color="Warm Brown"></div>
+                    <div class="color-dot" style="background-color: #D2B48C;" data-color="Classic Beige"></div>
+                    <div class="color-dot" style="background-color: #FFFFFF;" data-color="Minimalist White"></div>
+                    <div class="color-dot" style="background-color: #1A110E;" data-color="Deep Black"></div>
+                </div>
+            </div>
+            
+            <div id="size-selection-area">
+                <div class="option-title">Select Size</div>
+                <div class="size-group">
+                    <button class="size-btn active" data-size="M" data-weight="60-70 KG" data-height="165-175 CM">M</button>
+                    <button class="size-btn" data-size="L" data-weight="70-82 KG" data-height="175-182 CM">L</button>
+                    <button class="size-btn" data-size="XL" data-weight="82-95 KG" data-height="180-188 CM">XL</button>
+                    <button class="size-btn" data-size="XXL" data-weight="95-110 KG" data-height="185-195 CM">XXL</button>
+                </div>
+            </div>
+
+            <div class="size-info-guide" id="size-dynamic-guide">
+                Fit Guide: Designed for weight <span id="guide-weight">60-70 KG</span> and height <span id="guide-height">165-175 CM</span>.
+            </div>
+            
+            <button class="add-to-bag-btn" onclick="addToCart()">Add to Wardrobe Bag</button>
+            <div class="success-toast" id="toast">✓ Item skillfully added to your bag.</div>
+        </div>
+    </div>
+
+<footer class="footer">
+    <div class="footer-grid">
+        <div class="footer-brand">
+            <a href="index.html" class="footer-logo">AVEX LUXURY </a>
+            <p>Your premier fashion hub bringing together the world's most loved brands. From everyday trends to high-end luxury, we curate the best of global fashion just for you.</p>
+        </div>
+        <div>
+            <h4 class="footer-heading">Collections</h4>
+            <ul class="footer-links">
+                <li><a href="new-arrivals.html">New Arrivals</a></li>
+            </ul>
+        </div>
+        <div>
+            <h4 class="footer-heading">Support</h4>
+            <ul class="footer-links">
+                <li><a href="contact.html">Contact Us</a></li>
+            </ul>
+        </div>
+        <div>
+            <h4 class="footer-heading">The Agency</h4>
+            <ul class="footer-links">
+                <li><a href="about.html">About AVEX LUXURY </a></li>
+            </ul>
+        </div>
+    </div>
+    <div class="footer-bottom">
+        <p>&copy; 2026 AVEX LUXURY Brand. All Rights Reserved.</p>
+            <div class="social-icons">
+                <a href="https://www.instagram.com/avex_luxury_/" target="_blank"><i class="fa-brands fa-instagram"></i></a>
+                <a href="https://www.facebook.com/" target="_blank"><i class="fa-brands fa-facebook-f"></i></a>
+                <a href="https://wa.me/201278156408" target="_blank"><i class="fa-brands fa-whatsapp"></i></a>
+            </div>
+    </div>
+</footer>
+
+    <script>
+        let currentProduct = {};
+        let selectedColor = "Warm Brown";
+        let selectedSize = "M (60-70 KG | 165-175 CM)";
+
+        function loadProductDetails() {
+            const prodData = localStorage.getItem('selected_product');
+            if(!prodData) { window.location.href = 'new-arrivals.html'; return; }
+            currentProduct = JSON.parse(prodData);
+            
+            document.getElementById('product-name').innerText = currentProduct.name;
+            document.getElementById('product-price').innerText = `EGP ${currentProduct.price}`;
+            document.getElementById('product-img').src = currentProduct.img;
+            
+            // الفحص الذكي: لو الـ ID بيبدأ بـ 4 (قسم الإكسسوارات) اخفي الألوان والمقاسات
+            if (String(currentProduct.id).startsWith('4')) {
+                document.getElementById('color-selection-area').style.display = 'none';
+                document.getElementById('size-selection-area').style.display = 'none';
+                document.getElementById('size-dynamic-guide').style.display = 'none';
+                
+                // تعيين قيم افتراضية ثابتة مخصصة للإكسسوارات
+                selectedColor = "Default Tone";
+                selectedSize = "Standard Size";
+            } else {
+                // إظهارهم بشكل طبيعي لو كانت ملابس
+                document.getElementById('color-selection-area').style.display = 'block';
+                document.getElementById('size-selection-area').style.display = 'block';
+                document.getElementById('size-dynamic-guide').style.display = 'block';
+            }
+            
+            updateGlobalCartCount();
+        }
+
+        // Toggles for Color
+        document.querySelectorAll('.color-dot').forEach(dot => {
+            dot.addEventListener('click', (e) => {
+                document.querySelectorAll('.color-dot').forEach(d => d.classList.remove('active'));
+                e.target.classList.add('active');
+                selectedColor = e.target.getAttribute('data-color');
+            });
+        });
+
+        // Toggles for Size
+        document.querySelectorAll('.size-btn').forEach(btn => {
+            btn.addEventListener('click', (e) => {
+                document.querySelectorAll('.size-btn').forEach(b => b.classList.remove('active'));
+                
+                let targetBtn = e.target;
+                targetBtn.classList.add('active');
+                
+                let sizeLetter = targetBtn.getAttribute('data-size');
+                let sizeWeight = targetBtn.getAttribute('data-weight');
+                let sizeHeight = targetBtn.getAttribute('data-height');
+                
+                document.getElementById('guide-weight').innerText = sizeWeight;
+                document.getElementById('guide-height').innerText = sizeHeight;
+                
+                selectedSize = `${sizeLetter} (${sizeWeight} | ${sizeHeight})`;
+            });
+        });
+
+        function addToCart() {
+            let cart = JSON.parse(localStorage.getItem('AVEX LUXURY _cart')) || [];
+            const existingIndex = cart.findIndex(item => item.id === currentProduct.id && item.color === selectedColor && item.size === selectedSize);
+            
+            if (existingIndex > -1) {
+                cart[existingIndex].quantity += 1;
+            } else {
+                cart.push({
+                    id: currentProduct.id, name: currentProduct.name, price: currentProduct.price,
+                    img: currentProduct.img, color: selectedColor, size: selectedSize, quantity: 1
+                });
+            }
+            localStorage.setItem('AVEX LUXURY _cart', JSON.stringify(cart));
+            updateGlobalCartCount();
+            
+            const toast = document.getElementById('toast');
+            toast.style.display = 'block';
+            setTimeout(() => toast.style.display = 'none', 3000);
+        }
+
+        function updateGlobalCartCount() {
+            const cart = JSON.parse(localStorage.getItem('AVEX LUXURY _cart')) || [];
+            document.getElementById('global-cart-count').innerText = cart.reduce((acc, item) => acc + item.quantity, 0);
+        }
+
+        // Mobile Menu Logic
+        const menuBtn = document.getElementById('mobile-menu-btn');
+        const closeBtn = document.getElementById('sidebar-close-btn');
+        const sidebar = document.getElementById('sidebar-menu');
+        const overlay = document.getElementById('menu-bg-overlay');
+
+        menuBtn.addEventListener('click', () => { sidebar.classList.add('open'); overlay.classList.add('show'); });
+        const closeMenu = () => { sidebar.classList.remove('open'); overlay.classList.remove('show'); };
+        closeBtn.addEventListener('click', closeMenu);
+        overlay.addEventListener('click', closeMenu);
+
+        window.onload = loadProductDetails;
+    </script>
+</body>
+</html>

@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact Us | AVEX LUXURY </title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Marcellus&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Montserrat', sans-serif; letter-spacing: 1px; }
+        body { background-color: #F5F2EB; color: #1A110E; padding-top: 140px; }
+        a { text-decoration: none; color: inherit; }
+
+        /* CONSTANT LEGENDARY NAVBAR */
+        .navbar { position: fixed; top: 0; left: 0; width: 100%; display: flex; justify-content: space-between; align-items: center; padding: 25px 8%; background: rgba(245, 242, 235, 0.95); backdrop-filter: blur(10px); z-index: 1000; border-bottom: 1px solid rgba(92, 64, 51, 0.1); }
+        .nav-logo { font-family: 'Marcellus', serif; font-size: 28px; letter-spacing: 4px; }
+        .nav-links { display: flex; gap: 40px; }
+        .nav-links a { font-size: 13px; text-transform: uppercase; font-weight: 500; position: relative; padding: 5px 0; }
+        .nav-links a::after { content: ''; position: absolute; bottom: 0; left: 0; width: 0; height: 1px; background-color: #5C4033; transition: width 0.3s; }
+        .nav-links a:hover::after, .nav-links a.active::after { width: 100%; }
+        
+        .creative-cart { background: #1A110E; color: #F5F2EB; padding: 12px 22px; border-radius: 40px; font-size: 12px; display: flex; align-items: center; gap: 10px; }
+        .creative-cart .cart-count { background: #5C4033; color: #FFFFFF; width: 20px; height: 20px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 10px; }
+
+        /* MASTER ATELIER CONTACT LAYOUT */
+        .contact-wrapper { padding: 40px 8% 120px 8%; max-width: 1400px; margin: 0 auto; }
+        .contact-header { text-align: center; margin-bottom: 80px; }
+        .contact-header h1 { font-family: 'Marcellus', serif; font-size: 48px; text-transform: uppercase; margin-bottom: 20px; font-weight: 400; }
+        .contact-header p { font-size: 13px; color: #5C4033; font-weight: 600; text-transform: uppercase; letter-spacing: 3px; }
+        
+        .contact-grid { display: grid; grid-template-columns: 1fr 1.2fr; gap: 100px; }
+        
+        /* CARDS REVOLUTION */
+        .channels-column { display: flex; flex-direction: column; gap: 35px; }
+        .channel-card { background: #FFFFFF; padding: 35px; border: 1px solid rgba(92, 64, 51, 0.05); box-shadow: 0 5px 25px rgba(26,17,14,0.02); }
+        .channel-title { font-family: 'Marcellus', serif; font-size: 20px; text-transform: uppercase; margin-bottom: 15px; display: flex; align-items: center; gap: 15px; color: #1A110E; }
+        .channel-title i { color: #5C4033; font-size: 18px; background: #F5F2EB; width: 40px; height: 40px; border-radius: 50%; display: flex; align-items: center; justify-content: center; }
+        .channel-desc { font-size: 13px; line-height: 1.8; color: rgba(26,17,14,0.6); margin-bottom: 15px; font-weight: 500; }
+        .channel-link { display: inline-block; font-size: 12px; font-weight: 600; text-transform: uppercase; border-bottom: 1px solid #5C4033; padding-bottom: 4px; color: #5C4033; transition: all 0.3s; }
+        .channel-link:hover { color: #1A110E; border-color: #1A110E; letter-spacing: 2px; }
+        
+        /* FORM CRAFTED BOX */
+        .direct-form-box { background: #FFFFFF; padding: 50px; border: 1px solid rgba(92, 64, 51, 0.05); box-shadow: 0 15px 40px rgba(26,17,14,0.04); height: fit-content; }
+        .form-box-title { font-family: 'Marcellus', serif; font-size: 24px; text-transform: uppercase; margin-bottom: 35px; color: #1A110E; border-bottom: 1px solid rgba(92, 64, 51, 0.1); padding-bottom: 15px; }
+        
+        .field { display: flex; flex-direction: column; margin-bottom: 25px; }
+        .field label { font-size: 11px; text-transform: uppercase; font-weight: 600; margin-bottom: 10px; color: #1A110E; }
+        .field input, .field textarea, .field select { padding: 16px; border: 1px solid rgba(92, 64, 51, 0.15); outline: none; font-size: 13px; background: #F5F2EB; transition: all 0.3s ease; }
+        .field input:focus, .field textarea:focus, .field select:focus { border-color: #5C4033; background: #FFFFFF; box-shadow: 0 0 10px rgba(92,64,51,0.05); }
+        
+        .submit-channel-btn { width: 100%; background: #1A110E; color: #FFFFFF; border: none; padding: 18px; font-size: 12px; text-transform: uppercase; font-weight: 600; cursor: pointer; transition: all 0.3s; }
+        .submit-channel-btn:hover { background: #5C4033; transform: translateY(-2px); }
+
+        /* FOOTER LUXURY BASE STYLE */
+        .footer { background: #1A110E; color: #F5F2EB; padding: 80px 8% 40px 8%; border-top: 1px solid rgba(245, 242, 235, 0.05); margin-top: 100px; width: 100%; }
+        .footer-grid { display: grid; grid-template-columns: 2fr repeat(3, 1fr); gap: 60px; margin-bottom: 60px; }
+        .footer-brand .footer-logo { font-family: 'Marcellus', serif; font-size: 32px; letter-spacing: 5px; margin-bottom: 20px; display: inline-block; }
+        .footer-brand p { font-size: 14px; line-height: 1.8; color: rgba(245, 242, 235, 0.6); max-width: 320px; }
+        .footer-heading { font-size: 13px; text-transform: uppercase; font-weight: 600; margin-bottom: 25px; color: #FFFFFF; }
+        .footer-links li { margin-bottom: 15px; list-style: none; }
+        .footer-links a { font-size: 13px; color: rgba(245, 242, 235, 0.6); transition: color 0.3s; }
+        .footer-links a:hover { color: #FFFFFF; }
+        .footer-bottom { border-top: 1px solid rgba(245, 242, 235, 0.08); padding-top: 30px; display: flex; justify-content: space-between; align-items: center; font-size: 12px; color: rgba(245, 242, 235, 0.4); }
+
+        @media (max-width: 992px) { .contact-grid { grid-template-columns: 1fr; gap: 50px; } }
+
+        /* ==========================================================================
+        MOBILE RESPONSIVE STYLE (ZARA STYLE)
+        ========================================================================== */
+        .mobile-sidebar {
+            position: fixed; top: 0; left: -100%; width: 80%; max-width: 320px; height: 100vh;
+            background: #1A110E; z-index: 2000; padding: 80px 40px;
+            display: flex; flex-direction: column; gap: 30px;
+            transition: left 0.4s cubic-bezier(0.77,0.2,0.05,1);
+            box-shadow: 10px 0 30px rgba(0,0,0,0.2);
+        }
+        .mobile-sidebar.open { left: 0; }
+        .sidebar-close { position: absolute; top: 30px; right: 30px; color: #F5F2EB; font-size: 24px; cursor: pointer; }
+        .sidebar-links { display: flex; flex-direction: column; gap: 35px; margin-top: 40px; }
+        .sidebar-links a { color: #F5F2EB; font-family: 'Marcellus', serif; font-size: 20px; text-transform: uppercase; }
+        .sidebar-links a:hover { color: #D2B48C; }
+        .sidebar-overlay { position: fixed; inset: 0; background: rgba(26, 17, 14, 0.4); backdrop-filter: blur(4px); z-index: 1999; display: none; }
+        .sidebar-overlay.show { display: block; }
+        .menu-toggle { display: none; cursor: pointer; font-size: 20px; }
+
+        @media (max-width: 768px) {
+            body { padding-top: 100px; } 
+            .navbar { padding: 20px 5% !important; }
+            .nav-links { display: none !important; } 
+            .menu-toggle { display: block !important; } 
+            .bag-text { display: none; } 
+            .creative-cart { padding: 10px 15px !important; }
+
+            .contact-grid {
+                grid-template-columns: 1fr !important;
+                gap: 40px !important;
+            }
+            .contact-wrapper {
+                padding: 20px 5% 60px 5% !important;
+            }
+            .contact-header {
+                margin-bottom: 40px;
+            }
+            .contact-header h1 {
+                font-size: 32px !important; 
+            }
+            .direct-form-box {
+                padding: 30px 20px !important; 
+                width: 100% !important;
+            }
+            .channel-card {
+                padding: 25px !important;
+            }
+            
+            /* --- إصلاح هيكلية الفوتر بالكامل على الموبايل --- */
+            .footer { padding: 60px 5% 30px 5% !important; }
+            .footer-grid { 
+                grid-template-columns: 1fr !important; 
+                gap: 40px !important; 
+                margin-bottom: 40px !important;
+                text-align: center;
+            }
+            .footer-brand p { margin: 0 auto; }
+            .footer-bottom { 
+                flex-direction: column !important; 
+                gap: 25px !important; 
+                text-align: center !important; 
+                padding-top: 25px !important;
+            }
+        }
+
+        /* --- UNIVERSAL FOOTER ICONS FIX --- */
+        .social-icons {
+            display: flex;
+            gap: 20px;
+            align-items: center;
+        }
+        .social-icons a {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            text-decoration: none;
+        }
+        .social-icons a i {
+            font-size: 20px !important; 
+            color: rgba(245, 242, 235, 0.6) !important; 
+            transition: all 0.3s ease-in-out;
+        }
+        .social-icons a:hover i {
+            color: #D2B48C !important; 
+            transform: translateY(-3px); 
+        }
+    </style>
+</head>
+<body>
+
+<nav class="navbar">
+    <div class="menu-toggle" id="mobile-menu-btn"><i class="fa-solid fa-bars"></i></div>
+    <a href="index.html" class="nav-logo">AVEX LUXURY</a>
+    <div class="nav-links">
+        <a href="index.html">Home</a>
+        <a href="new-arrivals.html">New Arrivals</a>
+        <a href="contact.html" class="active">Contact Us</a>
+    </div>
+    <div class="nav-actions">
+        <a href="cart.html" class="creative-cart">
+            <i class="fa-solid fa-bag-shopping"></i>
+            <span class="bag-text">Bag</span>
+            <span class="cart-count" id="global-cart-count">0</span>
+        </a>
+    </div>
+</nav>
+
+<div class="mobile-sidebar" id="sidebar-menu">
+    <div class="sidebar-close" id="sidebar-close-btn"><i class="fa-solid fa-xmark"></i></div>
+    <div class="sidebar-links">
+        <a href="index.html">Home</a>
+        <a href="new-arrivals.html">New Arrivals</a>
+        <a href="contact.html">Contact Us</a>
+    </div>
+</div>
+<div class="sidebar-overlay" id="menu-bg-overlay"></div>
+
+    <div class="contact-wrapper">
+        <div class="contact-header">
+            <h1>Customer Care Center</h1>
+            <p>We are here to assist you with sizes, orders, and inquiries</p>
+        </div>
+        
+        <div class="contact-grid">
+            <div class="channels-column">
+                <div class="channel-card">
+                    <div class="channel-title"><i class="fa-solid fa-envelope"></i> Email Support</div>
+                    <p class="channel-desc">Are you experiencing a problem with your order or would like to file a formal complaint? You can email us immediately and we will respond and resolve the issue as soon as possible.                       .</p>
+                    <a href="mailto:avexluxury@gmail.com" class="channel-link">avexluxury@gmail.com</a>
+                </div>
+                
+                <div class="channel-card">
+                    <div class="channel-title"><i class="fa-solid fa-phone"></i> Telephone Line</div>
+                    <p class="channel-desc">For quick inquiries about specific sizes or questions about your order status, you can reach us directly via phone.</p>
+                    <a href="tel:+201278156408" class="channel-link">+20 127 815 6408</a>
+                </div>
+
+                <div class="channel-card">
+                    <div class="channel-title"><i class="fa-brands fa-instagram"></i> Instagram DM</div>
+                    <p class="channel-desc">Follow our latest updates and connect with our stylists directly through Instagram messages to get personalized fashion advice.</p>
+                    <a href="https://www.instagram.com/avex_luxury_/" class="channel-link">@avex_luxury_</a>
+                </div>
+            </div>
+            
+            <div class="direct-form-box">
+                <h3 class="form-box-title">Send a Direct Request</h3>
+                <form onsubmit="transmitEnquiry(event)">
+                    <div class="field">
+                        <label>Your Full Name</label>
+                        <input type="text" id="contact-name" placeholder="e.g., Ahmed Hassan" required>
+                    </div>
+                    <div class="field">
+                        <label>Email Address</label>
+                        <input type="email" id="contact-email" placeholder="name@gmail.com" required>
+                    </div>
+                    <div class="field">
+                        <label>Reason for Contact</label>
+                        <select id="contact-reason" required>
+                            <option value="استفسار عن مقاس منتج">Inquiry about Product Size</option>
+                            <option value="سؤال عن حالة طلب لشراء">Question about Order Status</option>
+                            <option value="تقديم شكوى أو اقتراح">File a Complaint / Suggestion</option>
+                            <option value="استفسار عام آخر">General Inquiry</option>
+                        </select>
+                    </div>
+                    <div class="field">
+                        <label>Your Message / Narrative</label>
+                        <textarea rows="5" id="contact-msg" placeholder="Write your message here in detail..." required></textarea>
+                    </div>
+                    <button type="submit" class="submit-channel-btn">Transmit to WhatsApp</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+<footer class="footer">
+    <div class="footer-grid">
+        <div class="footer-brand">
+            <a href="index.html" class="footer-logo">AVEX LUXURY</a>
+            <p>Your premier fashion hub bringing together the world's most loved brands. From everyday trends to high-end luxury, we curate the best of global fashion just for you.</p>
+        </div>
+        <div>
+            <h4 class="footer-heading">Collections</h4>
+            <ul class="footer-links">
+                <li><a href="new-arrivals.html">New Arrivals</a></li>
+            </ul>
+        </div>
+        <div>
+            <h4 class="footer-heading">Support</h4>
+            <ul class="footer-links">
+                <li><a href="contact.html">Contact Us</a></li>
+            </ul>
+        </div>
+        <div>
+            <h4 class="footer-heading">The Agency</h4>
+            <ul class="footer-links">
+                <li><a href="about.html">About AVEX LUXURY</a></li>
+            </ul>
+        </div>
+    </div>
+    <div class="footer-bottom">
+        <p>&copy; 2026 AVEX LUXURY Brand. All Rights Reserved.</p>
+            <div class="social-icons">
+                <a href="https://www.instagram.com/avex_luxury_/" target="_blank"><i class="fa-brands fa-instagram"></i></a>
+                <a href="https://www.facebook.com/" target="_blank"><i class="fa-brands fa-facebook-f"></i></a>
+                <a href="https://wa.me/201278156408" target="_blank"><i class="fa-brands fa-whatsapp"></i></a>
+            </div>
+    </div>
+</footer>
+
+    <script>
+        function updateGlobalCartCount() {
+            const cart = JSON.parse(localStorage.getItem('AVEX LUXURY _cart')) || [];
+            document.getElementById('global-cart-count').innerText = cart.reduce((acc, item) => acc + item.quantity, 0);
+        }
+        window.onload = updateGlobalCartCount;
+
+        function transmitEnquiry(e) {
+            e.preventDefault();
+            
+            const name = document.getElementById('contact-name').value;
+            const email = document.getElementById('contact-email').value;
+            const reason = document.getElementById('contact-reason').value;
+            const message = document.getElementById('contact-msg').value;
+            
+            const whatsappContactMessage = `⚜️ *NEW INQUIRY REGISTERED | AVEX LUXURY* ⚜️\n\n` +
+                `👤 *Sender Identity:* ${name}\n` +
+                `📧 *Digital Mail:* ${email}\n` +
+                `🎯 *Reason for Contact:* ${reason}\n\n` +
+                `📝 *Detailed Narrative:* \n"${message}"\n\n` +
+                `⚡ _Correspondence secure log generated via AVEX Ecosystem._`;
+                
+            const encodedContactMessage = encodeURIComponent(whatsappContactMessage);
+            window.open(`https://wa.me/201278156408?text=${encodedContactMessage}`, '_blank');
+            e.target.reset();
+        }
+
+        // Mobile Menu Trigger Logic
+        document.addEventListener('DOMContentLoaded', () => {
+            const menuBtn = document.getElementById('mobile-menu-btn');
+            const closeBtn = document.getElementById('sidebar-close-btn');
+            const sidebar = document.getElementById('sidebar-menu');
+            const overlay = document.getElementById('menu-bg-overlay');
+
+            if (menuBtn && sidebar && overlay) {
+                menuBtn.addEventListener('click', () => {
+                    sidebar.classList.add('open');
+                    overlay.classList.add('show');
+                });
+
+                const closeMenu = () => {
+                    sidebar.classList.remove('open');
+                    overlay.classList.remove('show');
+                };
+
+                closeBtn.addEventListener('click', closeMenu);
+                overlay.addEventListener('click', closeMenu);
+            }
+        });
+    </script>
+</body>
+</html>
